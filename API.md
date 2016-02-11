@@ -1,4 +1,4 @@
-The API is located at /api/<path>. The valid paths are documented here.
+The API is located at /api/[path]. The valid paths are documented here.
 
 ## /api/show/
 
@@ -8,7 +8,7 @@ Options: all, active, archived, limit, page/skip/offset
 
 The default limit is 50, and maximum limit is 200.
 
-## /api/show/<id>
+## /api/show/[id]
 
 Displays a specific show
 
@@ -20,7 +20,7 @@ Options: type (all, broadcast etc), limit, page/skip/offset, before, after
 
 The default limit is 50, and maximum limit is 200.
 
-## /api/post/<showID>
+## /api/post/[showID]
 
 Displays a collection of post of a specific show (newest first)
 
@@ -28,6 +28,6 @@ Options: type (all, broadcast etc), limit, page/skip/offset, before, after
 
 The default limit is 50, and maximum limit is 200.
 
-## /api/post/<postID>
+## /api/post/[postID]
 
 Displays a specific post
