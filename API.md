@@ -42,7 +42,7 @@ Options: type (all, broadcast etc), show, limit, page/skip/offset, before, after
 
 The default limit is 50, and maximum limit is 200.
 
-Example `GET /api/post/?type=all&limit=2,before=2015-02-13`
+Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
 ```json
 [
   {
@@ -78,7 +78,7 @@ Example `GET /api/post/?type=all&limit=2,before=2015-02-13`
 ]
 ```
 
-Another example: `GET /api/post/?type=all&show=6969&limit=2,before=2015-02-13`
+Another example: `GET /api/post/?type=all&show=6969&limit=2&before=2015-02-13`
 ```json
 [
   {
@@ -137,4 +137,35 @@ Example `GET /api/post/004314/`
     ...
   }
 }
+```
+
+## /api/broadcast/
+
+Displays a collection of broadcasts (newest first)
+
+Options: show, limit, page/skip/offset, before, after
+
+The default limit is 50, and maximum limit is 200.
+
+Example `GET /api/broadcast/?show=6969&limit=2&before=2015-02-13`
+
+```json
+[
+  {
+    "name": "Garasjen bytter navn",
+    "showID": 6969,
+    "datetime": "2015-02-07 17:00:00",
+    "author": "Trygve Wiig",
+    "broadcastID": 002124,
+    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+  },
+  {
+    "name": "Vi er kule",
+    "showID": 6969,
+    "datetime": "2015-02-01 17:00:00",
+    "author": "Trygve Wiig",
+    "broadcastID": 002012,
+    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-JERVI_2BB0C372607D4E748E5CA1EE6FF4C219.MP3"
+  }
+]
 ```
