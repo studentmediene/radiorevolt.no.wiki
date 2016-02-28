@@ -1,36 +1,36 @@
 The API is located at /api/[path]. The valid paths are documented here.
 
-## /api/show/
+## /api/program/
 
-Displays a collection of shows
+Displays a collection of programs
 
 Options: type (all, active, archived), limit, page/skip/offset
 
 The default limit is 50, and maximum limit is 200.
 
-Example `GET /api/show/?type=all&limit=2`
+Example `GET /api/program/?type=all&limit=2`
 ```json
 [
   {
     "name": "Garasjen",
-    "showID": 6969,
+    "programID": 6969,
   },
   {
     "name": "Reservebenken",
-    "showID": 1234
+    "programID": 1234
   }
 ]
 ```
 
-## /api/show/[id]
+## /api/program/[id]
 
-Displays a specific show
+Displays a specific program
 
-Example `GET /api/show/6969`
+Example `GET /api/program/6969`
 ```json
 {
   "name": "Garasjen",
-  "showID": 6969,
+  "programID": 6969,
 }
 ```
 
@@ -38,7 +38,7 @@ Example `GET /api/show/6969`
 
 Displays a collection of posts (newest first)
 
-Options: type (all, broadcast etc), show, limit, page/skip/offset, before, after
+Options: type (all, broadcast etc), program, limit, page/skip/offset, before, after
 
 The default limit is 50, and maximum limit is 200.
 
@@ -47,7 +47,7 @@ Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
 [
   {
     "name": "Garasjen bytter navn",
-    "showID": 6969,
+    "programID": 6969,
     "postID": 004314,
     "datetime": "2015-02-07 17:31:04",
     "author": "Trygve Wiig",
@@ -64,7 +64,7 @@ Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
   },
   {
     "name": "Tor vinner Tour!",
-    "showID": 1234,
+    "programID": 1234,
     "postID": 004313,
     "datetime": "2015-02-05 14:02:31",
     "author": "Jonas Strømsodd",
@@ -78,12 +78,12 @@ Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
 ]
 ```
 
-Another example: `GET /api/post/?type=all&show=6969&limit=2&before=2015-02-13`
+Another example: `GET /api/post/?type=all&program=6969&limit=2&before=2015-02-13`
 ```json
 [
   {
     "name": "Garasjen bytter navn",
-    "showID": 6969,
+    "programID": 6969,
     "postID": 004314,
     "datetime": "2015-02-07 17:31:04",
     "author": "Trygve Wiig",
@@ -100,7 +100,7 @@ Another example: `GET /api/post/?type=all&show=6969&limit=2&before=2015-02-13`
   },
   {
     "name": "Tesla versjon 3.1.0.71 er her!",
-    "showID": 6969,
+    "programID": 6969,
     "postID": 004311,
     "datetime": "2015-02-05 11:01:47",
     "author": "Trygve Wiig",
@@ -122,7 +122,7 @@ Example `GET /api/post/004314/`
 ```json
 {
   "name": "Garasjen bytter navn",
-  "showID": 6969,
+  "programID": 6969,
   "postID": 004314,
   "datetime": "2015-02-07 17:31:04",
   "author": "Trygve Wiig",
@@ -143,17 +143,17 @@ Example `GET /api/post/004314/`
 
 Displays a collection of broadcasts (newest first)
 
-Options: show, limit, page/skip/offset, before, after
+Options: program, limit, page/skip/offset, before, after
 
 The default limit is 50, and maximum limit is 200.
 
-Example `GET /api/broadcast/?show=6969&limit=2&before=2015-02-13`
+Example `GET /api/broadcast/?program=6969&limit=2&before=2015-02-13`
 
 ```json
 [
   {
     "name": "Garasjen bytter navn",
-    "showID": 6969,
+    "programID": 6969,
     "datetime": "2015-02-07 17:00:00",
     "author": "Trygve Wiig",
     "broadcastID": 002124,
@@ -161,7 +161,7 @@ Example `GET /api/broadcast/?show=6969&limit=2&before=2015-02-13`
   },
   {
     "name": "Vi er kule",
-    "showID": 6969,
+    "programID": 6969,
     "datetime": "2015-02-01 17:00:00",
     "author": "Trygve Wiig",
     "broadcastID": 002012,
