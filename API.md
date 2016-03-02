@@ -1,6 +1,6 @@
 The API is located at /api/[path]. The valid paths are documented here.
 
-## /api/program/
+## GET /api/program/
 
 Displays a collection of programs
 
@@ -14,27 +14,54 @@ Example `GET /api/program/?type=all&limit=2`
   {
     "name": "Garasjen",
     "programID": 6969,
+    "_id": "56d353c1397fd0b81159ceag"
   },
   {
     "name": "Reservebenken",
-    "programID": 1234
+    "programID": 1234,
+    "_id": "56d359c1897fd0b81159ceag"
   }
 ]
 ```
 
-## /api/program/[id]
+## POST /api/program
+Accepts a `json` payload and creates a `Program`. Example payload:
 
-Displays a specific program
-
-Example `GET /api/program/6969`
 ```json
 {
   "name": "Garasjen",
   "programID": 6969,
 }
 ```
+the endpoint should return a status code depending on whether the `Program` was successfully created.
 
-## /api/post/
+
+
+## GET /api/program/[id]
+
+Displays a specific program
+
+Example `GET /api/program/56d359c1397fd0b81159ceaf`
+```json
+{
+  "name": "Garasjen",
+  "programID": 6969,
+  "_id": "56d359c1397fd0b81159ceaf"
+}
+```
+
+## PUT /api/program/[programID]
+Accepts a `json` payload and changes the details about a `Program`. Example payload:
+
+```json
+{
+  "name": "Garasjen",
+  "programID": 6969,
+}
+```
+the endpoint should return a status code depending on whether the `Post` was successfully created.
+
+## GET /api/post/
 
 Displays a collection of posts (newest first)
 
@@ -114,13 +141,60 @@ Another example: `GET /api/post/?type=all&program=6969&limit=2&before=2015-02-13
 ]
 ```
 
-## /api/post/[postID]
+## POST /api/post/
+
+Accepts a payload to save new post to the database.
+
+Example `POST /api/post/`
+```json
+{
+  "name": "Garasjen bytter navn",
+  "programID": 6969,
+  "datetime": "2015-02-07 17:31:04",
+  "author": "someuserid",
+  "tags": ["sending", "blog", "kultur"],
+  "content": {
+    "broadcast": {
+      "broadcastID": 002124,
+      "name": "Phet sending"
+    },
+    <sir-trevor element1>: <content>,
+    <sir-trevot element2>: <content>,
+    ...
+  }
+}
+```
+## PUT /api/post/[postID]
+
+Accepts a payload to save new post to the database.
+
+Example `PUT /api/post/lq23479789asdfdsa`
+```json
+{
+  "name": "Garasjen bytter navn",
+  "programID": 6969,
+  "datetime": "2015-02-07 17:31:04",
+  "author": "someuserid",
+  "tags": ["sending", "blog", "kultur"],
+  "content": {
+    "broadcast": {
+      "broadcastID": 002124,
+      "name": "Phet sending"
+    },
+    <sir-trevor element1>: <content>,
+    <sir-trevot element2>: <content>,
+    ...
+  }
+}
+```
+## GET /api/post/[postID]
 
 Displays a specific post
 
-Example `GET /api/post/004314/`
+Example `GET /api/post/56d359c1397fd0b81159ceafc`
 ```json
 {
+  "_id": "56d359c1397fd0b81159ceaf",
   "name": "Garasjen bytter navn",
   "programID": 6969,
   "postID": 004314,
@@ -139,7 +213,7 @@ Example `GET /api/post/004314/`
 }
 ```
 
-## /api/broadcast/
+## GET /api/broadcast/
 
 Displays a collection of broadcasts (newest first)
 
