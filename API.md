@@ -13,11 +13,13 @@ Example `GET /api/program/?type=all&limit=2`
 [
   {
     "name": "Garasjen",
+    "slug": "garasjen",
     "programID": 6969,
     "_id": "56d353c1397fd0b81159ceag"
   },
   {
     "name": "Reservebenken",
+    "slug": "reservebenken",
     "programID": 1234,
     "_id": "56d359c1897fd0b81159ceag"
   }
