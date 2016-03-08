@@ -81,11 +81,8 @@ Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
     "datetime": "2015-02-07 17:31:04",
     "author": "Trygve Wiig",
     "tags": ["sending", "blog", "kultur"],
+    "broadcast": "56dd792c6b8ffbef1b6bbdb3",
     "content": {
-      "broadcast": {
-        "broadcastID": 002124,
-        "name": "Phet sending"
-      },
       <sir-trevor element1>: <content>,
       <sir-trevot element2>: <content>,
       ...
@@ -117,11 +114,8 @@ Another example: `GET /api/post/?type=all&program=6969&limit=2&before=2015-02-13
     "datetime": "2015-02-07 17:31:04",
     "author": "Trygve Wiig",
     "tags": ["sending", "blog", "kultur"],
+    "broadcast": "56dd792c6b8ffbef1b6bbdb3",
     "content": {
-      "broadcast": {
-        "broadcastID": 002124,
-        "name": "Phet sending"
-      },
       <sir-trevor element1>: <content>,
       <sir-trevot element2>: <content>,
       ...
@@ -155,20 +149,17 @@ Example `POST /api/post/`
   "datetime": "2015-02-07 17:31:04",
   "author": "someuserid",
   "tags": ["sending", "blog", "kultur"],
+  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
   "content": {
-    "broadcast": {
-      "broadcastID": 002124,
-      "name": "Phet sending"
-    },
-    <sir-trevor element1>: <content>,
-    <sir-trevot element2>: <content>,
-    ...
+      <sir-trevor element1>: <content>,
+      <sir-trevot element2>: <content>,
+      ...
   }
 }
 ```
 ## PUT /api/post/[postID]
 
-Accepts a payload to save new post to the database.
+Accepts a `json` payload and changes the details about a `Post`.
 
 Example `PUT /api/post/lq23479789asdfdsa`
 ```json
@@ -178,14 +169,11 @@ Example `PUT /api/post/lq23479789asdfdsa`
   "datetime": "2015-02-07 17:31:04",
   "author": "someuserid",
   "tags": ["sending", "blog", "kultur"],
+  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
   "content": {
-    "broadcast": {
-      "broadcastID": 002124,
-      "name": "Phet sending"
-    },
-    <sir-trevor element1>: <content>,
-    <sir-trevot element2>: <content>,
-    ...
+      <sir-trevor element1>: <content>,
+      <sir-trevot element2>: <content>,
+      ...
   }
 }
 ```
@@ -203,15 +191,12 @@ Example `GET /api/post/56d359c1397fd0b81159ceafc`
   "datetime": "2015-02-07 17:31:04",
   "author": "Trygve Wiig",
   "tags": ["sending", "blog", "kultur"],
+  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
   "content": {
-    "broadcast": {
-      "broadcastID": 002124,
-      "name": "Phet sending"
-    },
-    <sir-trevor element1>: <content>,
-    <sir-trevot element2>: <content>,
-    ...
-  }
+      <sir-trevor element1>: <content>,
+      <sir-trevot element2>: <content>,
+      ...
+    }
 }
 ```
 
@@ -244,4 +229,50 @@ Example `GET /api/broadcast/?program=6969&limit=2&before=2015-02-13`
     "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-JERVI_2BB0C372607D4E748E5CA1EE6FF4C219.MP3"
   }
 ]
+```
+
+## POST /api/broadcast/
+
+Accepts a payload to save new broadcast to the database.
+
+Example `POST /api/broadcast/`
+```json
+{
+    "name": "Garasjen bytter navn",
+    "programID": 6969,
+    "datetime": "2015-02-07 17:00:00",
+    "author": "Trygve Wiig",
+    "broadcastID": 002124,
+    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+}
+```
+## PUT /api/broadcast/[broadcastID]
+
+Accepts a `json` payload and changes the details about a `Broadcast`
+
+Example `PUT /api/broadcast/lq23479789asdfdsa`
+```json
+{
+    "name": "Garasjen bytter navn",
+    "programID": 6969,
+    "datetime": "2015-02-07 17:00:00",
+    "author": "Trygve Wiig",
+    "broadcastID": "lq23479789asdfdsa",
+    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+}
+```
+## GET /api/broadcast/[broadcastID]
+
+Displays a specific broadcast
+
+Example `GET /api/broadcast/56d359c1397fd0b81159ceafc`
+```json
+{
+    "name": "Garasjen bytter navn",
+    "programID": 6969,
+    "datetime": "2015-02-07 17:00:00",
+    "author": "Trygve Wiig",
+    "broadcastID": "56d359c1397fd0b81159ceafc",
+    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+}
 ```
