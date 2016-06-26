@@ -1,5 +1,4 @@
-We have four main API endpoints: `/api/user`, `/api/show`, `/api/episode`, `/api/post`, `/api/frontpage`.
-
+We have four main API endpoints: `/api/user`, `/api/show`, `/api/episode` and `/api/post`
 ## /api/user
 
 This is the API-endpoint for registered users.
