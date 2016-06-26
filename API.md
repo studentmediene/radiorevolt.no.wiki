@@ -178,6 +178,6 @@ This is the API-endpoint for posts.
   "title": "Garasjen er det kuleste radioprogrammet",
   "slug": "garasjen-er-det-kuleste-radioprogrammet",
   "show": "b8d90681a7bb753093da4764d8a89f0ec2b1324e",
-  "content": "...",
+  "content": "..."
 }
 ```
