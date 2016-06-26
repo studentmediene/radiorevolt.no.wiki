@@ -1,278 +1,176 @@
-The API is located at /api/[path]. The valid paths are documented here.
+We have four main API endpoints: `/api/user`, `/api/show`, `/api/episode`, `/api/post`, `/api/frontpage`.
 
-## GET /api/program/
+## /api/user
 
-Displays a collection of programs
+This is the API-endpoint for registered users.
 
-Options: type (all, active, archived), limit, page/skip/offset
+### Fields
 
-The default limit is 50, and maximum limit is 200.
+<dl>
+  <dt>username</dt>
+  <dd>A unique string to identify the user.</dd>
 
-Example `GET /api/program/?type=all&limit=2`
-```json
-[
-  {
-    "name": "Garasjen",
-    "slug": "garasjen",
-    "programID": 6969,
-    "_id": "56d353c1397fd0b81159ceag"
-  },
-  {
-    "name": "Reservebenken",
-    "slug": "reservebenken",
-    "programID": 1234,
-    "_id": "56d359c1897fd0b81159ceag"
-  }
-]
+  <dt>password</dt>
+  <dd>A stored hash of the users password, used for authentication (login).</dd>
+
+  <dt>name</dt>
+  <dd>The full name of the user</dd>
+
+  <dt>active</dt>
+  <dd>A boolean field representing the active status of the user, used for authorization.</dd>
+</dl>
+
+### Example
+
 ```
-
-## POST /api/program
-Accepts a `json` payload and creates a `Program`. Example payload:
-
-```json
 {
-  "name": "Garasjen",
-  "programID": 6969,
-}
-```
-the endpoint should return a status code depending on whether the `Program` was successfully created.
-
-
-
-## GET /api/program/[id]
-
-Displays a specific program
-
-Example `GET /api/program/56d359c1397fd0b81159ceaf`
-```json
-{
-  "name": "Garasjen",
-  "programID": 6969,
-  "_id": "56d359c1397fd0b81159ceaf"
+  "username": "trygwii",
+  "password": "$1$O3JMY.Tw$AdLnLjQ/5jXF9.MTp3gHv/",
+  "name": "Trygve Wiig",
+  "active": true
 }
 ```
 
-## PUT /api/program/[programID]
-Accepts a `json` payload and changes the details about a `Program`. Example payload:
+## /api/show
 
-```json
+This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
+
+### Fields
+
+<dl>
+  <dt>id</dt>
+  <dd>A unique string to identify the show.</dd>
+
+  <dt>showID</dt>
+  <dd>The ID of the show in Digas (radio software)</dd>
+
+  <dt>name</dt>
+  <dd>The name of the show.</dd>
+
+  <dt>slug</dt>
+  <dd>A unique URL-friendly representation of the name (preferably auto-generated).</dd>
+
+  <dt>archived</dt>
+  <dd>A boolean field representing the show is archived (not longer being produced) or not.</dd>
+
+  <dt>hasPodcasts</dt>
+  <dd>A boolean field representing if the show has podcasts or not.</dd>
+
+  <dt>lead</dt>
+  <dd>A short (less than 140 characters) description of the show.</dd>
+
+  <dt>body</dt>
+  <dd>A longer description of the show (less than 400 characters)</dd>
+
+  <dt>image</dt>
+  <dd>The profile picture of the show.</dd>
+
+</dl>
+
+### Example
+
+```
 {
-  "name": "Garasjen",
-  "programID": 6969,
-}
-```
-the endpoint should return a status code depending on whether the `Post` was successfully created.
-
-## GET /api/post/
-
-Displays a collection of posts (newest first)
-
-Options: type (all, broadcast etc), program, limit, page/skip/offset, before, after
-
-The default limit is 50, and maximum limit is 200.
-
-Example `GET /api/post/?type=all&limit=2&before=2015-02-13`
-```json
-[
-  {
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "postID": 004314,
-    "datetime": "2015-02-07 17:31:04",
-    "author": "Trygve Wiig",
-    "tags": ["sending", "blog", "kultur"],
-    "broadcast": "56dd792c6b8ffbef1b6bbdb3",
-    "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-    }
-  },
-  {
-    "name": "Tor vinner Tour!",
-    "programID": 1234,
-    "postID": 004313,
-    "datetime": "2015-02-05 14:02:31",
-    "author": "Jonas Strømsodd",
-    "tags": ["blog", "sport"],
-    "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-    }
-  }
-]
-```
-
-Another example: `GET /api/post/?type=all&program=6969&limit=2&before=2015-02-13`
-```json
-[
-  {
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "postID": 004314,
-    "datetime": "2015-02-07 17:31:04",
-    "author": "Trygve Wiig",
-    "tags": ["sending", "blog", "kultur"],
-    "broadcast": "56dd792c6b8ffbef1b6bbdb3",
-    "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-    }
-  },
-  {
-    "name": "Tesla versjon 3.1.0.71 er her!",
-    "programID": 6969,
-    "postID": 004311,
-    "datetime": "2015-02-05 11:01:47",
-    "author": "Trygve Wiig",
-    "tags": ["blog", "kultur"],
-    "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-    }
-  }
-]
-```
-
-## POST /api/post/
-
-Accepts a payload to save new post to the database.
-
-Example `POST /api/post/`
-```json
-{
-  "name": "Garasjen bytter navn",
-  "programID": 6969,
-  "datetime": "2015-02-07 17:31:04",
-  "author": "someuserid",
-  "tags": ["sending", "blog", "kultur"],
-  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
-  "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-  }
-}
-```
-## PUT /api/post/[postID]
-
-Accepts a `json` payload and changes the details about a `Post`.
-
-Example `PUT /api/post/lq23479789asdfdsa`
-```json
-{
-  "name": "Garasjen bytter navn",
-  "programID": 6969,
-  "datetime": "2015-02-07 17:31:04",
-  "author": "someuserid",
-  "tags": ["sending", "blog", "kultur"],
-  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
-  "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-  }
-}
-```
-## GET /api/post/[postID]
-
-Displays a specific post
-
-Example `GET /api/post/56d359c1397fd0b81159ceafc`
-```json
-{
-  "_id": "56d359c1397fd0b81159ceaf",
-  "name": "Garasjen bytter navn",
-  "programID": 6969,
-  "postID": 004314,
-  "datetime": "2015-02-07 17:31:04",
-  "author": "Trygve Wiig",
-  "tags": ["sending", "blog", "kultur"],
-  "broadcast": "56dd792c6b8ffbef1b6bbdb3",
-  "content": {
-      <sir-trevor element1>: <content>,
-      <sir-trevot element2>: <content>,
-      ...
-    }
+  "id": "ba9f07d8c3531d21368d09ab48b640ee7b92478d",
+  "showID": 2214,
+  "name": "Fakta på Laurbær",
+  "slug": "fakta-på-laurbær",
+  "archived": true,
+  "lead": "Det du ikke lærer i Fakta på Laurbær er ikke verdt å vite!",
+  "body": "Opplever du til stadighet å måtte gjemme deg bak en øl/avis eller flåsete smil når diskusjonen rundt bordet står på som verst? Da er Fakta på laurbær programmet for deg! Vi gir deg et kort og hendig innblikk i alt som er verdt å vite, samtidig håper vi å gi deg nok retoriske tips og triks til stirre en variasjon av diskusjoner i hvitøyet og brilijere!"
 }
 ```
 
-## GET /api/broadcast/
+## /api/episode
 
-Displays a collection of broadcasts (newest first)
+This is the API-endpoint for episodes of a show, sorted by time aired.
 
-Options: program, limit, page/skip/offset, before, after
+### Fields
 
-The default limit is 50, and maximum limit is 200.
+<dl>
+  <dt>id</dt>
+  <dd>A unique string to identify the episode.</dd>
 
-Example `GET /api/broadcast/?program=6969&limit=2&before=2015-02-13`
+  <dt>broadcastID</dt>
+  <dd>The ID of the episode in Digas (radio software)</dd>
 
-```json
-[
-  {
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "datetime": "2015-02-07 17:00:00",
-    "author": "Trygve Wiig",
-    "broadcastID": 002124,
-    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
-  },
-  {
-    "name": "Vi er kule",
-    "programID": 6969,
-    "datetime": "2015-02-01 17:00:00",
-    "author": "Trygve Wiig",
-    "broadcastID": 002012,
-    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-JERVI_2BB0C372607D4E748E5CA1EE6FF4C219.MP3"
-  }
-]
+  <dt>title</dt>
+  <dd>The title of the episode.</dd>
+
+  <dt>lead</dt>
+  <dd>A short (less than 140 characters) description of the episode.</dd>
+
+  <dt>show</dt>
+  <dd>The id of the show that the episode belongs to.</dd>
+
+  <dt>airedAt</dt>
+  <dd>The date and time when the episode was first aired.</dd>
+
+  <dt>podcastURL</dt>
+  <dd>The URL to the podcast-mp3 (episode without music). Empty string if the show does not make podcasts.</dd>
+
+  <dt>onDemandURL</dt>
+  <dd>The URL to the "on demand"-mp3 (episode with music)</dd>
+</dl>
+
+### Example
+
 ```
-
-## POST /api/broadcast/
-
-Accepts a payload to save new broadcast to the database.
-
-Example `POST /api/broadcast/`
-```json
 {
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "datetime": "2015-02-07 17:00:00",
-    "author": "Trygve Wiig",
-    "broadcastID": 002124,
-    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+  "id": "a7813247d8cba9f068d09ab48b93531d2b640ee7",
+  "broadcastID": 3664,
+  "title": "Alle elsker påska",
+  "lead": "Øivind får hjelp av Torstein til å dra i gang påska.",
+  "show": "e3478a9fa781b9e29ab48b3531d2c7d8d0b64006",
+  "airedAt": "2016-03-21 17:00:00",
+  "podcastURL": "http://pappagorg.radiorevolt.no/podkast/Alle%20elsker%20mandag%2021.03.2016.MP3",
+  "onDemandURL": "http://pappagorg.radiorevolt.no/ondemand/RR-JERVI_804B40AF9B904DD3BFDED7E160F49D22.MP3"
 }
 ```
-## PUT /api/broadcast/[broadcastID]
 
-Accepts a `json` payload and changes the details about a `Broadcast`
+## /api/post
 
-Example `PUT /api/broadcast/lq23479789asdfdsa`
-```json
-{
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "datetime": "2015-02-07 17:00:00",
-    "author": "Trygve Wiig",
-    "broadcastID": "lq23479789asdfdsa",
-    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
-}
+This is the API-endpoint for posts.
+
+### Fields
+
+<dl>
+  <dt>id</dt>
+  <dd>A unique string to identify the user.</dd>
+
+  <dt>publishAt</dt>
+  <dd>Date and time when the post should be published (past or future).</dd>
+
+  <dt>createdAt</dt>
+  <dd>Date and time when the post was created (auto generated, not editable)</dd>
+
+  <dt>createdBy</dt>
+  <dd>username of the user that created the post.</dd>
+
+  <dt>title</dt>
+  <dd>The title of the post</dd>
+
+  <dt>slug</dt>
+  <dd>A unique URL-friendly representation of the name (preferably auto-generated).</dd>
+
+  <dt>show</dt>
+  <dd>The id of the show that the post belongs to. Empty string if it does not belong to any show.</dd>
+
+  <dt>content</dt>
+  <dd>A blob of the sir-Trevor elements.</dd>
+</dl>
+
+### Example
+
 ```
-## GET /api/broadcast/[broadcastID]
-
-Displays a specific broadcast
-
-Example `GET /api/broadcast/56d359c1397fd0b81159ceafc`
-```json
 {
-    "name": "Garasjen bytter navn",
-    "programID": 6969,
-    "datetime": "2015-02-07 17:00:00",
-    "author": "Trygve Wiig",
-    "broadcastID": "56d359c1397fd0b81159ceafc",
-    "URL": "http://pappagorg.radiorevolt.no/ondemand/RR-EKROLL_66AB11DAEF1C47AC9964DC99BA0794B7.MP3"
+  "id": "d9068ba78d81a3dab47640ec2b8be75313249f09",
+  "publishAt": "2016-06-18 15:00:00",
+  "createdAt": "2016-16-17-14:38:41",
+  "createdBy": "trygwii",
+  "title": "Garasjen er det kuleste radioprogrammet",
+  "slug": "garasjen-er-det-kuleste-radioprogrammet",
+  "show": "b8d90681a7bb753093da4764d8a89f0ec2b1324e",
+  "content": "...",
 }
 ```
