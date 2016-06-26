@@ -3,8 +3,6 @@ We have four main API endpoints: `/api/user`, `/api/show`, `/api/episode` and `/
 
 This is the API-endpoint for registered users.
 
-### Fields
-
 <dl>
   <dt>username</dt>
   <dd>A unique string to identify the user.</dd>
@@ -19,8 +17,6 @@ This is the API-endpoint for registered users.
   <dd>A boolean field representing the active status of the user, used for authorization.</dd>
 </dl>
 
-### Example
-
 ```
 {
   "username": "trygwii",
@@ -33,8 +29,6 @@ This is the API-endpoint for registered users.
 ## /api/show
 
 This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
-
-### Fields
 
 <dl>
   <dt>id</dt>
@@ -66,8 +60,6 @@ This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 
 </dl>
 
-### Example
-
 ```
 {
   "id": "ba9f07d8c3531d21368d09ab48b640ee7b92478d",
@@ -83,8 +75,6 @@ This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 ## /api/episode
 
 This is the API-endpoint for episodes of a show, sorted by time aired.
-
-### Fields
 
 <dl>
   <dt>id</dt>
@@ -112,8 +102,6 @@ This is the API-endpoint for episodes of a show, sorted by time aired.
   <dd>The URL to the "on demand"-mp3 (episode with music)</dd>
 </dl>
 
-### Example
-
 ```
 {
   "id": "a7813247d8cba9f068d09ab48b93531d2b640ee7",
@@ -130,8 +118,6 @@ This is the API-endpoint for episodes of a show, sorted by time aired.
 ## /api/post
 
 This is the API-endpoint for posts.
-
-### Fields
 
 <dl>
   <dt>id</dt>
@@ -158,8 +144,6 @@ This is the API-endpoint for posts.
   <dt>content</dt>
   <dd>A blob of the sir-Trevor elements.</dd>
 </dl>
-
-### Example
 
 ```
 {
