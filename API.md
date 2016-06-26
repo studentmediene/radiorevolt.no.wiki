@@ -10,6 +10,12 @@ This is the API-endpoint for registered users.
   <dt>password</dt>
   <dd>A stored hash of the users password, used for authentication (login).</dd>
 
+  <dt>createdAt</dt>
+  <dd>Date and time when the user was created (auto generated, not editable)</dd>
+
+  <dt>createdBy</dt>
+  <dd>username of the user that created the user.</dd>
+
   <dt>name</dt>
   <dd>The full name of the user</dd>
 
@@ -21,6 +27,8 @@ This is the API-endpoint for registered users.
 {
   "username": "trygwii",
   "password": "$1$O3JMY.Tw$AdLnLjQ/5jXF9.MTp3gHv/",
+  "createdAt": "2012-02-05 21:40:02",
+  "createdBy": "sekse",
   "name": "Trygve Wiig",
   "active": true
 }
@@ -36,6 +44,12 @@ This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 
   <dt>showID</dt>
   <dd>The ID of the show in Digas (radio software)</dd>
+
+  <dt>createdAt</dt>
+  <dd>Date and time when the show was created (auto generated, not editable)</dd>
+
+  <dt>createdBy</dt>
+  <dd>username of the user that created the show.</dd>
 
   <dt>name</dt>
   <dd>The name of the show.</dd>
@@ -64,6 +78,8 @@ This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 {
   "id": "ba9f07d8c3531d21368d09ab48b640ee7b92478d",
   "showID": 2214,
+  "createdAt": "2012-02-03 12:59:54",
+  "createdBy": "sekse",
   "name": "Fakta på Laurbær",
   "slug": "fakta-på-laurbær",
   "archived": true,
@@ -82,6 +98,12 @@ This is the API-endpoint for episodes of a show, sorted by time aired.
 
   <dt>broadcastID</dt>
   <dd>The ID of the episode in Digas (radio software)</dd>
+
+  <dt>createdAt</dt>
+  <dd>Date and time when the episode was created (auto generated, not editable)</dd>
+
+  <dt>createdBy</dt>
+  <dd>username of the user that created the episode.</dd>
 
   <dt>title</dt>
   <dd>The title of the episode.</dd>
@@ -106,6 +128,8 @@ This is the API-endpoint for episodes of a show, sorted by time aired.
 {
   "id": "a7813247d8cba9f068d09ab48b93531d2b640ee7",
   "broadcastID": 3664,
+  "createdAt": "2016-03-21 19:14:08",
+  "createdBy": "trygwii",
   "title": "Alle elsker påska",
   "lead": "Øivind får hjelp av Torstein til å dra i gang påska.",
   "show": "e3478a9fa781b9e29ab48b3531d2c7d8d0b64006",
@@ -149,7 +173,7 @@ This is the API-endpoint for posts.
 {
   "id": "d9068ba78d81a3dab47640ec2b8be75313249f09",
   "publishAt": "2016-06-18 15:00:00",
-  "createdAt": "2016-16-17-14:38:41",
+  "createdAt": "2016-16-17 14:38:41",
   "createdBy": "trygwii",
   "title": "Garasjen er det kuleste radioprogrammet",
   "slug": "garasjen-er-det-kuleste-radioprogrammet",
