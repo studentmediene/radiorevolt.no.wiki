@@ -1,4 +1,4 @@
-We have four main API endpoints: `/api/user/[id]`, `/api/show/[id]`, `/api/episode/[id]` and `/api/post/[id]`
+We have four main API endpoints: `/api/user/[id]`, `/api/program/[id]`, `/api/broadcast/[id]` and `/api/post/[id]`
 
 The id at the end of all endpoints is optional. If you do not include the id, you can use `POST` to create a new object and `GET` to receive a list of all the objects. If you include the id you can use `GET` to receive the object with that id, `PUT` to update the object with that id, and `DELETE` to delete the object with that id.
 
@@ -37,7 +37,7 @@ This is the API-endpoint for registered users.
 }
 ```
 
-## /api/show
+## /api/program
 
 This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 
@@ -91,7 +91,7 @@ This is the API-endpoint for the (current and past) shows aired at Radio Revolt.
 }
 ```
 
-## /api/episode
+## /api/broadcast
 
 This is the API-endpoint for episodes of a show, sorted by time aired.
 
